@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💕 Fim da Jornada - Elisa</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{font-family:Georgia,serif;background:linear-gradient(135deg,#1a0033 0%,#330066 50%,#1a0033 100%);display:flex;align-items:center;justify-content:center;position:relative}
+.container{position:relative;z-index:10;text-align:center;width:100%;max-width:900px;padding:2rem}
+.main-text{font-size:3.5rem;font-weight:bold;color:white;text-shadow:0 0 20px rgba(255,20,147,0.8),0 0 40px rgba(255,20,147,0.5),0 0 60px rgba(255,20,147,0.3);animation:textGlow 2s ease-in-out infinite,textFloat 4s ease-in-out infinite;line-height:1.4}
+.highlight{background:linear-gradient(135deg,#ff69b4 0%,#ff1493 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.heart-icon{display:inline-block;animation:heartBeat 1.2s ease-in-out infinite;color:#ff1493;font-size:3rem;margin-left:0.5rem}
+@keyframes textGlow{0%,100%{text-shadow:0 0 20px rgba(255,20,147,0.8),0 0 40px rgba(255,20,147,0.5),0 0 60px rgba(255,20,147,0.3)}50%{text-shadow:0 0 30px rgba(255,20,147,1),0 0 60px rgba(255,20,147,0.8),0 0 90px rgba(255,20,147,0.5)}}
+@keyframes textFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+@keyframes heartBeat{0%,100%{transform:scale(1) rotate(0deg)}25%{transform:scale(1.3) rotate(-10deg)}50%{transform:scale(1) rotate(0deg)}75%{transform:scale(1.3) rotate(10deg)}}
+.orbit-particle{position:absolute;font-size:2rem;pointer-events:none}
+.particle-1{animation:orbitParticle 8s linear infinite}
+.particle-2{animation:orbitParticle 8s linear infinite 1s}
+.particle-3{animation:orbitParticle 8s linear infinite 2s}
+.particle-4{animation:orbitParticle 8s linear infinite 3s}
+.particle-5{animation:orbitParticle 8s linear infinite 4s}
+.particle-6{animation:orbitParticle 8s linear infinite 5s}
+.particle-7{animation:orbitParticle 8s linear infinite 6s}
+.particle-8{animation:orbitParticle 8s linear infinite 7s}
+@keyframes orbitParticle{from{transform:rotate(0deg) translateX(300px) rotate(0deg)}to{transform:rotate(360deg) translateX(300px) rotate(-360deg)}}
+.home-button{position:fixed;bottom:2rem;left:2rem;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s;z-index:100}
+.home-button:hover{background:rgba(255,105,180,0.3);transform:scale(1.1);border-color:rgba(255,105,180,0.8)}
+.home-button i{color:white;font-size:1.5rem}
+@media (max-width:768px){.main-text{font-size:2rem}.heart-icon{font-size:2rem}@keyframes orbitParticle{from{transform:rotate(0deg) translateX(150px) rotate(0deg)}to{transform:rotate(360deg) translateX(150px) rotate(-360deg)}}}
+@media (max-width:480px){.main-text{font-size:1.5rem}.heart-icon{font-size:1.5rem}}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="container">
+<div class="orbit-container">
+<div class="orbit-particle particle-1">❤️</div>
+<div class="orbit-particle particle-2">❤️</div>
+<div class="orbit-particle particle-3">❤️</div>
+<div class="orbit-particle particle-4">❤️</div>
+<div class="orbit-particle particle-5">❤️</div>
+<div class="orbit-particle particle-6">❤️</div>
+<div class="orbit-particle particle-7">❤️</div>
+<div class="orbit-particle particle-8">❤️</div>
+</div>
+<div class="main-text">
+você será sempre a minha <span class="highlight">garotinha</span>
+<span class="heart-icon">❤️</span>
+</div>
+</div>
+<div class="home-button" onclick="window.location.href='index.html'">
+<i class="fas fa-home"></i>
+</div>
+<script>
+if(!localStorage.getItem('autenticado')){window.location.href='index.html'}
+function createSnowflake(){
+const s=document.createElement('div');
+s.innerHTML=['❄️','✨','💫','⭐'][Math.floor(Math.random()*4)];
+s.style.position='fixed';
+s.style.left=Math.random()*100+'%';
+s.style.top='-50px';
+s.style.fontSize=(Math.random()*20+15)+'px';
+s.style.opacity=Math.random()*0.5+0.2;
+s.style.pointerEvents='none';
+s.style.zIndex='1';
+const duration=(Math.random()*15+10)+'s';
+s.style.animation=`snowfall ${duration} linear forwards`;
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),parseInt(duration)*1000);
+}
+setInterval(createSnowflake,500);
+document.addEventListener('mousemove',function(e){
+if(Math.random()>0.8){
+for(let i=0;i<30;i++){
+const p=document.createElement('div');
+p.innerHTML=['❤️','💕','💖','💗','✨'][Math.floor(Math.random()*5)];
+p.style.position='fixed';
+p.style.left=e.clientX+'px';
+p.style.top=e.clientY+'px';
+p.style.fontSize=(Math.random()*20+15)+'px';
+p.style.pointerEvents='none';
+p.style.zIndex='9999';
+const angle=(Math.PI*2*i)/30;
+const velocity=Math.random()*200+100;
+const tx=Math.cos(angle)*velocity;
+const ty=Math.sin(angle)*velocity;
+p.style.animation=`explode${i} 2s ease-out forwards`;
+const keyframes=`@keyframes explode${i}{to{transform:translate(${tx}px,${ty}px);opacity:0}}`;
+const styleSheet=document.createElement('style');
+styleSheet.textContent=keyframes;
+document.head.appendChild(styleSheet);
+document.body.appendChild(p);
+setTimeout(()=>p.remove(),2000);
+}
+}
+});
+document.addEventListener('click',function(e){
+for(let i=0;i<30;i++){
+const p=document.createElement('div');
+p.innerHTML=['❤️','💕','💖','💗','✨'][Math.floor(Math.random()*5)];
+p.style.position='fixed';
+p.style.left=e.clientX+'px';
+p.style.top=e.clientY+'px';
+p.style.fontSize=(Math.random()*20+15)+'px';
+p.style.pointerEvents='none';
+p.style.zIndex='9999';
+const angle=(Math.PI*2*i)/30;
+const velocity=Math.random()*200+100;
+const tx=Math.cos(angle)*velocity;
+const ty=Math.sin(angle)*velocity;
+p.style.animation=`click${i} 2s ease-out forwards`;
+const keyframes=`@keyframes click${i}{to{transform:translate(${tx}px,${ty}px);opacity:0}}`;
+const styleSheet=document.createElement('style');
+styleSheet.textContent=keyframes;
+document.head.appendChild(styleSheet);
+document.body.appendChild(p);
+setTimeout(()=>p.remove(),2000);
+}
+});
+const style=document.createElement('style');
+style.textContent=`@keyframes snowfall{to{transform:translateY(100vh) rotate(360deg);opacity:0}}`;
+document.head.appendChild(style);
+</script>
+</body>
+</html>

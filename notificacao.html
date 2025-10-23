@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Notificação Especial - Elisa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            max-width: 650px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .notification {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 2rem 2rem;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.3);
+            text-align: center;
+            animation: popIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .notification::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(245, 87, 108, 0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3) rotateZ(-10deg);
+            }
+            60% {
+                transform: scale(1.1) rotateZ(2deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotateZ(0);
+            }
+        }
+
+        .icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: bounce 1.2s ease-in-out infinite;
+            filter: drop-shadow(0 10px 20px rgba(245, 87, 108, 0.3));
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+
+        h1 {
+            color: transparent;
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+            letter-spacing: -0.5px;
+        }
+
+        .message {
+            color: #2d3748;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .message i {
+            color: #f5576c;
+            margin: 0 0.3rem;
+            animation: spin 2s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+        }
+
+        .button-container {
+            margin-top: 1.5rem;
+            min-height: 180px;
+            height: 180px;
+            position: relative;
+            border-radius: 15px;
+            background: rgba(245, 87, 108, 0.05);
+            border: 2px dashed rgba(245, 87, 108, 0.2);
+        }
+
+        .magic-button {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .magic-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .magic-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .magic-button:hover {
+            transform: translate(-50%, -50%) scale(1.08);
+            box-shadow: 0 15px 45px rgba(245, 87, 108, 0.5);
+        }
+
+        .magic-button:active {
+            transform: translate(-50%, -50%) scale(0.95);
+        }
+
+        .magic-button i {
+            position: relative;
+            z-index: 1;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            animation: confettiFall 3s ease-in forwards;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .falling-hearts {
+            position: fixed;
+            font-size: 2rem;
+            pointer-events: none;
+            animation: fallHearts 3s ease-in forwards;
+        }
+
+        @keyframes fallHearts {
+            to {
+                transform: translateY(100vh) rotateZ(360deg);
+                opacity: 0;
+            }
+        }
+
+        .info-text {
+            color: #718096;
+            font-size: 0.85rem;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 2px solid #e2e8f0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .timestamp {
+            color: #f5576c;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            animation: sparkleFloat 3s ease-in forwards;
+        }
+
+        @keyframes sparkleFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-200px) rotate(360deg) scale(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .notification {
+                padding: 2rem 1.5rem;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            .message {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        function App() {
+            const [clickCount, setClickCount] = useState(0);
+            const [buttonText, setButtonText] = useState('Clique em mim!');
+            const [timestamp, setTimestamp] = useState('');
+            const maxFlees = 3;
+
+            useEffect(() => {
+                // Check authentication
+                if (!localStorage.getItem('autenticado')) {
+                    window.location.href = 'index.html';
+                    return;
+                }
+
+                // Set timestamp
+                const horaLogin = localStorage.getItem('horaLogin');
+                if (horaLogin) {
+                    const data = new Date(horaLogin);
+                    setTimestamp(data.toLocaleString('pt-BR'));
+                }
+
+                // Create sparkles
+                const sparkleInterval = setInterval(() => {
+                    if (Math.random() > 0.8) {
+                        createSparkle();
+                    }
+                }, 500);
+
+                return () => clearInterval(sparkleInterval);
+            }, []);
+
+            useEffect(() => {
+                if (clickCount === 1) setButtonText('Quase lá! 😊');
+                if (clickCount === 2) setButtonText('Mais uma vez! 💕');
+                if (clickCount === 3) setButtonText('Agora sim! Clique! 🎁');
+            }, [clickCount]);
+
+            const createSparkle = () => {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.innerHTML = ['✨', '💫', '⭐', '🌟'][Math.floor(Math.random() * 4)];
+                sparkle.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 3000);
+            };
+
+            const createConfetti = () => {
+                for (let i = 0; i < 50; i++) {
+                    setTimeout(() => {
+                        const confetti = document.createElement('div');
+                        confetti.className = 'sparkle';
+                        confetti.innerHTML = ['❤️', '💕', '💖', '💗', '✨'][Math.floor(Math.random() * 5)];
+                        confetti.style.fontSize = (Math.random() * 40 + 30) + 'px';
+                        confetti.style.left = Math.random() * 100 + '%';
+                        confetti.style.top = '0';
+                        document.body.appendChild(confetti);
+                    }, i * 20);
+                }
+            };
+
+            const moveButton = (e) => {
+                if (clickCount < maxFlees) {
+                    e.preventDefault();
+                    const button = document.getElementById('magicButton');
+                    const container = button.closest('.button-container');
+                    const containerRect = container.getBoundingClientRect();
+                    const buttonRect = button.getBoundingClientRect();
+                    
+                    // Calcula limites para o botão não sair do container
+                    const maxX = containerRect.width - buttonRect.width;
+                    const maxY = containerRect.height - buttonRect.height;
+                    
+                    // Posições aleatórias dentro do container com margem de segurança
+                    const newX = Math.max(0, Math.min(maxX, Math.random() * maxX));
+                    const newY = Math.max(0, Math.min(maxY, Math.random() * maxY));
+
+                    button.style.position = 'absolute';
+                    button.style.left = newX + 'px';
+                    button.style.top = newY + 'px';
+                    button.style.transform = 'translate(0, 0)';
+
+                    setClickCount(prev => prev + 1);
+
+                    // Create hearts at button position
+                    for (let i = 0; i < 5; i++) {
+                        const heart = document.createElement('div');
+                        heart.className = 'sparkle';
+                        heart.innerHTML = '💕';
+                        heart.style.fontSize = '2rem';
+                        heart.style.left = (containerRect.left + newX) + 'px';
+                        heart.style.top = (containerRect.top + newY) + 'px';
+                        heart.style.animationDelay = (i * 0.1) + 's';
+                        document.body.appendChild(heart);
+                    }
+                }
+            };
+
+            const handleButtonClick = () => {
+                if (clickCount >= maxFlees) {
+                    createConfetti();
+                    setTimeout(() => {
+                        window.location.href = 'carta.html';
+                    }, 1000);
+                }
+            };
+
+            return (
+                <div className="container">
+                    <div className="notification">
+                        <div className="icon">✨</div>
+                        <h1>Bem-vinda ao Seu Mundo!</h1>
+                        <div className="message">
+                            <i className="fas fa-check-circle"></i>
+                            <strong>Você desbloqueou algo especial!</strong>
+                            <i className="fas fa-check-circle"></i>
+                        </div>
+                        <p style={{color: '#718096', marginBottom: '1rem', fontSize: '0.95rem', position: 'relative', zIndex: 1}}>
+                            🎁 Uma surpresa mágica te aguarda... tente pegar o botão abaixo!
+                        </p>
+
+                        <div className="button-container">
+                            <button 
+                                className="magic-button" 
+                                id="magicButton"
+                                onMouseOver={moveButton}
+                                onClick={handleButtonClick}
+                            >
+                                <i className="fas fa-gift" style={{marginRight: '0.5rem'}}></i>
+                                {buttonText}
+                            </button>
+                        </div>
+
+                        <div className="info-text">
+                            <p>🕒 Acesso em: <span className="timestamp">{timestamp}</span></p>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
